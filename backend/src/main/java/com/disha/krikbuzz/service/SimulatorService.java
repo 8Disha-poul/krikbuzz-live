@@ -9,12 +9,14 @@ import com.disha.krikbuzz.repository.BallRepository;
 @Service
 public class SimulatorService {
     private final BallRepository balls;
+    private final BallHub hub;
     private final Random random = new Random();
     private final String[] teamA = {"Arjun","Rohan","Vikram","Sameer","Nikhil","Karan","Ajay","Imran","Deepak","Manoj","Suresh"};
     private final String[] teamB = {"Rahul","Aditya","Pranav","Yash","Omkar","Sagar","Tejas","Irfan","Ganesh","Vishal","Amit"};
 
-    public SimulatorService(BallRepository balls) {
+    public SimulatorService(BallRepository balls, BallHub hub) {
         this.balls = balls;
+        this.hub = hub;
     }
 
     @Scheduled(fixedRate = 2500)
@@ -83,6 +85,8 @@ public class SimulatorService {
         b.totalRuns += b.runs;
         if (b.extra == null) b.legalBalls++;
 
-        return balls.save(b);
+        Ball saved = balls.save(b);
+        hub.broadcast(saved);
+        return saved;
     }
 }
