@@ -1,0 +1,22 @@
+package com.disha.krikbuzz.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"matchId", "seq"}))
+public class Ball {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public Long id;
+    public String matchId;
+    public long seq;
+    public int matchNo, innings, overNo, ballNo;
+    public String striker, nonStriker, bowler, extra; // extra: wide, noball or null
+    public int runs, totalRuns, totalWickets, legalBalls, target;
+    public boolean wicket;
+
+    public String getType() { return "ball"; }
+
+    public double getRunRate() {
+        return legalBalls == 0 ? 0 : Math.round(totalRuns * 600.0 / legalBalls) / 100.0;
+    }
+}
