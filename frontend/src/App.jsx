@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
 import Predictions from './Predictions'
+
+const PER_PAGE = 6
+
 export default function App() {
   const [balls, setBalls] = useState([])   // newest first
   const [online, setOnline] = useState(false)
+  const [page, setPage] = useState(0)
 
   useEffect(() => {
     let ws, timer, lastSeq = 0, stopped = false
@@ -16,7 +20,7 @@ export default function App() {
         const msg = JSON.parse(e.data)
         if (msg.type !== 'ball' || msg.seq <= lastSeq) return
         lastSeq = msg.seq
-        setBalls(old => [msg, ...old].slice(0, 30))
+        setBalls(old => [msg, ...old].slice(0, 60))
       }
       ws.onclose = () => {
         if (stopped) return
@@ -30,31 +34,50 @@ export default function App() {
   }, [])
 
   const b = balls[0]
+  const pages = Math.max(1, Math.ceil(balls.length / PER_PAGE))
+  const shown = balls.slice(page * PER_PAGE, (page + 1) * PER_PAGE)
+
+  const label = x => x.wicket ? 'W' : x.extra === 'wide' ? 'Wd' : x.extra ? 'Nb' : x.runs
+  const colour = x => x.wicket ? 'wicket' : x.extra ? 'extra' : x.runs >= 4 ? 'boundary' : ''
 
   return (
-    <main>
-      <h1>Krikbuzz Live</h1>
-      <p role="status">{online ? '🟢 Live' : 'Reconnecting…'}</p>
+    <>
+      <header>
+        <h1>🏏 Krikbuzz Live</h1>
+        <span role="status">{online ? '🟢 Live' : '🔴 Reconnecting…'}</span>
+      </header>
 
-      {!b ? <p>Waiting for the next ball…</p> : (
-        <>
-          <section className="card" aria-label="Scoreboard">
-            <h2>{b.innings === 1 ? 'Pune Panthers' : 'Solapur Strikers'}</h2>
-            <p className="score">{b.totalRuns}/{b.totalWickets}</p>
-            <p>Overs {Math.floor(b.legalBalls / 6)}.{b.legalBalls % 6} · RR {b.runRate}</p>
-            {b.innings === 2 && <p>Target {b.target}</p>}
-          </section>
-          <Predictions ball={b} />
-          <ul aria-label="Ball by ball">
-            {balls.map(x => (
-              <li key={x.seq} className="card">
-                <strong>{x.overNo}.{x.ballNo}</strong> {x.bowler} to {x.striker}:{' '}
-                {x.wicket ? 'WICKET' : x.extra ? x.extra : `${x.runs} run(s)`}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </main>
+      <main>
+        {!b ? <p className="card">Waiting for the next ball…</p> : (
+          <>
+            <section className="scoreboard" aria-label="Scoreboard">
+              <h2>{b.innings === 1 ? 'Pune Panthers' : 'Solapur Strikers'}</h2>
+              <p className="score">{b.totalRuns}/{b.totalWickets}</p>
+              <p>Overs {Math.floor(b.legalBalls / 6)}.{b.legalBalls % 6} · Run rate {b.runRate}</p>
+              {b.innings === 2 && <p>Target {b.target}</p>}
+            </section>
+
+            <Predictions ball={b} />
+
+            <section className="card">
+              <h3>Ball by ball</h3>
+              <ul>
+                {shown.map(x => (
+                  <li key={x.seq}>
+                    <span className={`badge ${colour(x)}`}>{label(x)}</span>
+                    <span><strong>{x.overNo}.{x.ballNo}</strong> {x.bowler} to {x.striker}</span>
+                  </li>
+                ))}
+              </ul>
+              <nav aria-label="Ball pages">
+                <button disabled={page === 0} onClick={() => setPage(page - 1)}>← Newer</button>
+                <span>Page {page + 1} of {pages}</span>
+                <button disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>Older →</button>
+              </nav>
+            </section>
+          </>
+        )}
+      </main>
+    </>
   )
 }

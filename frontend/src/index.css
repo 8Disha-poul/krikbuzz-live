@@ -1,28 +1,22 @@
-body { 
-  margin: 0; 
-  font-family: system-ui, sans-serif; 
-  background: #f2f4f7; color: #111; 
-}
-main { 
-  max-width: 480px; 
-  margin: auto; 
-  padding: 12px; 
-}
-.card { 
-  background: #fff; 
-  border-radius: 10px; 
-  padding: 12px; 
-  margin-bottom: 8px; 
-}
-.score { 
-  font-size: 2.5rem; 
-  font-weight: bold; 
-  margin: 4px 0; 
-}
-ul { 
-  list-style: none; 
-  padding: 0; 
-}
-input, button { 
-  font-size: 1rem; padding: 8px; margin: 4px; 
-}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #eef6f0; color: #14241a; }
+header { display: flex; justify-content: space-between; align-items: center;
+         padding: 12px 16px; background: #0b6b3a; color: white; }
+h1 { margin: 0; font-size: 1.3rem; }
+main { max-width: 480px; margin: auto; padding: 12px; }
+.card, .scoreboard { border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.card { background: white; box-shadow: 0 2px 8px #0002; }
+.scoreboard { background: linear-gradient(135deg, #12306b, #0b6b3a); color: white; text-align: center; }
+.score { font-size: 3rem; font-weight: bold; margin: 0; color: #ffd54a; }
+ul { list-style: none; padding: 0; }
+li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e5ece7; }
+.badge { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; display: grid;
+         place-items: center; background: #dde5e0; font-weight: bold; }
+.boundary { background: #0b6b3a; color: white; }
+.wicket { background: #c62828; color: white; }
+.extra { background: #ffd54a; }
+nav { display: flex; justify-content: space-between; align-items: center; }
+input, button { font-size: 1rem; padding: 9px 12px; margin: 4px; border-radius: 8px; }
+input { width: calc(100% - 8px); border: 1px solid #b9c7be; }
+button { border: 0; background: #0b6b3a; color: white; cursor: pointer; }
+button:disabled { background: #b9c7be; cursor: default; }
