@@ -19,4 +19,16 @@ public class Ball {
     public double getRunRate() {
         return legalBalls == 0 ? 0 : Math.round(totalRuns * 600.0 / legalBalls) / 100.0;
     }
+    public boolean endsInnings() {
+        return legalBalls == 30 || totalWickets == 10 || (innings == 2 && totalRuns >= target);
+    }
+    public int getNextMatchNo() { 
+    	return endsInnings() && innings == 2 ? matchNo + 1 : matchNo; 
+    }
+    public int getNextInnings() { 
+    	return endsInnings() ? (innings == 1 ? 2 : 1) : innings; 
+    }
+    public int getNextOver() { 
+    	return endsInnings() ? 1 : overNo + 1; 
+    }
 }

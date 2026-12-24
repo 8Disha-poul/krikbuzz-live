@@ -10,13 +10,15 @@ import com.disha.krikbuzz.repository.BallRepository;
 public class SimulatorService {
     private final BallRepository balls;
     private final BallHub hub;
+    private ScoringService scoring;
     private final Random random = new Random();
     private final String[] teamA = {"Arjun","Rohan","Vikram","Sameer","Nikhil","Karan","Ajay","Imran","Deepak","Manoj","Suresh"};
     private final String[] teamB = {"Rahul","Aditya","Pranav","Yash","Omkar","Sagar","Tejas","Irfan","Ganesh","Vishal","Amit"};
 
-    public SimulatorService(BallRepository balls, BallHub hub) {
+    public SimulatorService(BallRepository balls, BallHub hub, ScoringService scoring) {
         this.balls = balls;
         this.hub = hub;
+        this.scoring=scoring;
     }
 
     @Scheduled(fixedRate = 2500)
@@ -31,8 +33,7 @@ public class SimulatorService {
         b.matchId = matchId;
         b.seq = last == null ? 1 : last.seq + 1;
 
-        boolean over = last != null && (last.legalBalls == 30 || last.totalWickets == 10
-                || (last.innings == 2 && last.totalRuns >= last.target));
+        boolean over = last != null && last.endsInnings();
         boolean newInnings = last == null || over;
 
         if (newInnings) {
@@ -87,6 +88,7 @@ public class SimulatorService {
 
         Ball saved = balls.save(b);
         hub.broadcast(saved);
+        scoring.scoreIfOverDone(saved);
         return saved;
     }
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-
+import Predictions from './Predictions'
 export default function App() {
   const [balls, setBalls] = useState([])   // newest first
   const [online, setOnline] = useState(false)
@@ -44,7 +44,7 @@ export default function App() {
             <p>Overs {Math.floor(b.legalBalls / 6)}.{b.legalBalls % 6} · RR {b.runRate}</p>
             {b.innings === 2 && <p>Target {b.target}</p>}
           </section>
-
+          <Predictions ball={b} />
           <ul aria-label="Ball by ball">
             {balls.map(x => (
               <li key={x.seq} className="card">
