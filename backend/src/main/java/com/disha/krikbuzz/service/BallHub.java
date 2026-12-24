@@ -7,6 +7,7 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 import org.springframework.web.util.UriComponentsBuilder;
 import tools.jackson.databind.ObjectMapper;
 import com.disha.krikbuzz.entity.Ball;
+import com.disha.krikbuzz.entity.ChatMessage;
 import com.disha.krikbuzz.repository.BallRepository;
 
 @Component
@@ -63,5 +64,14 @@ public class BallHub extends TextWebSocketHandler {
     @Override
     public synchronized void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
         fans.remove(session);
+    }
+    public synchronized void sendChat(ChatMessage m) {
+        TextMessage json = new TextMessage(mapper.writeValueAsString(m));
+        for (var entry : new ArrayList<>(fans.entrySet())) {
+            if (m.matchId.equals(entry.getValue().matchId)) {
+                try { entry.getKey().sendMessage(json); }
+                catch (Exception e) { fans.remove(entry.getKey()); }
+            }
+        }
     }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Predictions from './Predictions'
+import Chat from './Chat'
 
 const PER_PAGE = 6
 
@@ -7,9 +8,15 @@ export default function App() {
   const [balls, setBalls] = useState([])   // newest first
   const [online, setOnline] = useState(false)
   const [page, setPage] = useState(0)
-
-  useEffect(() => {
+  const [messages, setMessages] = useState([])
+  const addMessages = list => setMessages(old =>
+  [...new Map([...old, ...list].map(m => [m.id, m])).values()]
+    .sort((x, y) => y.id - x.id).slice(0, 10))
+  
+    useEffect(() => {
     let ws, timer, lastSeq = 0, stopped = false
+    fetch('/api/matches/demo/chat').then(r => r.json())
+  .then(d => addMessages(d.messages)).catch(() => {})
 
     function connect() {
       const protocol = location.protocol === 'https:' ? 'wss' : 'ws'
@@ -18,6 +25,7 @@ export default function App() {
       ws.onopen = () => setOnline(true)
       ws.onmessage = e => {
         const msg = JSON.parse(e.data)
+        if (msg.type === 'chat') return addMessages([msg])
         if (msg.type !== 'ball' || msg.seq <= lastSeq) return
         lastSeq = msg.seq
         setBalls(old => [msg, ...old].slice(0, 60))
@@ -58,7 +66,8 @@ export default function App() {
             </section>
 
             <Predictions ball={b} />
-
+            <Chat messages={messages} />
+            
             <section className="card">
               <h3>Ball by ball</h3>
               <ul>
