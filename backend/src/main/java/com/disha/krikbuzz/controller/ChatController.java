@@ -15,11 +15,13 @@ public class ChatController {
     private final AuthService auth;
     private final BallHub hub;
     private final Map<Long, Deque<Long>> recent = new HashMap<>(); // user id -> send times
-
-    public ChatController(ChatRepository chats, AuthService auth, BallHub hub) {
+    private final GeminiService gemini;
+    
+    public ChatController(ChatRepository chats, AuthService auth, BallHub hub,GeminiService gemini) {
         this.chats = chats;
         this.auth = auth;
         this.hub = hub;
+        this.gemini=gemini;
     }
 
     record ChatRequest(String text) {}

@@ -13,7 +13,8 @@ export default function Chat({ messages }) {
       body: JSON.stringify({ text })
     })
     if (res.ok) { setText(''); setNote('') }
-    else setNote(res.status === 429 ? 'Too fast, wait a few seconds' : 'Message not sent')
+    else setNote(res.status === 429 ? 'Too fast, wait a few seconds'
+  : res.status === 422 ? 'Blocked: please keep it friendly' : 'Message not sent')
   }
 
   return (
