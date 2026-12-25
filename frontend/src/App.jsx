@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Predictions from './Predictions'
 import Chat from './Chat'
+import Ask from './Ask'
 
 const PER_PAGE = 6
 
@@ -69,7 +70,7 @@ export default function App() {
 
             <Predictions ball={b} />
             <Chat messages={messages} />
-            
+            <Ask />
             <section className="card">
               <h3>Ball by ball</h3>
               <ul>
