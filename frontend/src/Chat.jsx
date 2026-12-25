@@ -6,7 +6,7 @@ export default function Chat({ messages }) {
 
   async function send() {
     const token = localStorage.getItem('token')
-    if (!token) return setNote('Log in above to chat')
+    if (!token) return setNote('Log in from the Predict Tab')
     const res = await fetch('/api/matches/demo/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },

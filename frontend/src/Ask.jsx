@@ -6,7 +6,7 @@ export default function Ask() {
 
   async function ask() {
     const token = localStorage.getItem('token')
-    if (!token) return setAnswer('Log in above to ask')
+    if (!token) return setAnswer('Log in from the Predict Tab')
     setAnswer('Thinking…')
     const res = await fetch('/api/matches/demo/ask', {
       method: 'POST',

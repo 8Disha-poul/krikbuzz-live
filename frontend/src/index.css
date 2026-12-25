@@ -20,3 +20,12 @@ input, button { font-size: 1rem; padding: 9px 12px; margin: 4px; border-radius: 
 input { width: calc(100% - 8px); border: 1px solid #b9c7be; }
 button { border: 0; background: #0b6b3a; color: white; cursor: pointer; }
 button:disabled { background: #b9c7be; cursor: default; }
+main { padding-bottom: 80px; }
+.over { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; color: #14241a; }
+small { display: block; color: #52665a; }
+.pager { display: flex; justify-content: space-between; align-items: center; }
+.tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center;
+        background: white; box-shadow: 0 -2px 8px #0002; padding: 6px; }
+.tabs button { flex: 1; max-width: 120px; background: none; color: #14241a; padding: 10px 2px; }
+.tabs button[aria-pressed="true"] { background: #0b6b3a; color: white; }
+:focus-visible { outline: 3px solid #f59e0b; }
