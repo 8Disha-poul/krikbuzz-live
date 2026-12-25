@@ -2,6 +2,7 @@ package com.disha.krikbuzz.controller;
 
 import java.util.*;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import com.disha.krikbuzz.entity.*;
@@ -39,7 +40,10 @@ public class ChatController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Message must be 1-200 characters");
         }
         checkRate(user.getId());
-
+        if (gemini.isAbusive(r.text())) {
+            throw new ResponseStatusException(HttpStatusCode.valueOf(422), "Message blocked");
+        }
+        
         ChatMessage m = new ChatMessage();
         m.matchId = id;
         m.userName = user.getName();
