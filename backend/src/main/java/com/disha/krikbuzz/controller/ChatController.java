@@ -49,7 +49,7 @@ public class ChatController {
         m.userName = user.getName();
         m.text = r.text();
         chats.save(m);
-        hub.sendChat(m);
+        hub.sendToMatch(m.matchId, m);
         return m;
     }
 

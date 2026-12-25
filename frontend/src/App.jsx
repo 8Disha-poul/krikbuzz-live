@@ -26,6 +26,8 @@ export default function App() {
       ws.onmessage = e => {
         const msg = JSON.parse(e.data)
         if (msg.type === 'chat') return addMessages([msg])
+        if (msg.type === 'commentary') return setBalls(old =>
+            old.map(x => x.seq === msg.seq ? { ...x, commentary: msg.text } : x))
         if (msg.type !== 'ball' || msg.seq <= lastSeq) return
         lastSeq = msg.seq
         setBalls(old => [msg, ...old].slice(0, 60))
@@ -74,7 +76,10 @@ export default function App() {
                 {shown.map(x => (
                   <li key={x.seq}>
                     <span className={`badge ${colour(x)}`}>{label(x)}</span>
-                    <span><strong>{x.overNo}.{x.ballNo}</strong> {x.bowler} to {x.striker}</span>
+                    <span>
+                    <strong>{x.overNo}.{x.ballNo}</strong> {x.bowler} to {x.striker}
+                      {x.commentary && <small style={{ display: 'block' }}>{x.commentary}</small>}
+                    </span>
                   </li>
                 ))}
               </ul>

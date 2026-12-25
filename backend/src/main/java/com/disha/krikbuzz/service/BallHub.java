@@ -65,13 +65,17 @@ public class BallHub extends TextWebSocketHandler {
     public synchronized void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
         fans.remove(session);
     }
-    public synchronized void sendChat(ChatMessage m) {
-        TextMessage json = new TextMessage(mapper.writeValueAsString(m));
+    public synchronized void sendToMatch(String matchId, Object data) {
+        TextMessage json = new TextMessage(mapper.writeValueAsString(data));
         for (var entry : new ArrayList<>(fans.entrySet())) {
-            if (m.matchId.equals(entry.getValue().matchId)) {
+            if (matchId.equals(entry.getValue().matchId)) {
                 try { entry.getKey().sendMessage(json); }
                 catch (Exception e) { fans.remove(entry.getKey()); }
             }
         }
+    }
+
+    public synchronized boolean hasFans(String matchId) {
+        return fans.values().stream().anyMatch(f -> matchId.equals(f.matchId));
     }
 }

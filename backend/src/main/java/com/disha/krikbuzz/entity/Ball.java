@@ -13,6 +13,8 @@ public class Ball {
     public String striker, nonStriker, bowler, extra; // extra: wide, noball or null
     public int runs, totalRuns, totalWickets, legalBalls, target;
     public boolean wicket;
+    @Column(length = 300)
+    public String commentary;
 
     public String getType() { return "ball"; }
 
